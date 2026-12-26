@@ -1,6 +1,6 @@
 // Keep this generated asset map in sync with the site files; see scripts/update-pwa-cache.cjs.
 const ASSETS = {
-  "/index.html": "08728a0e80420e3aff854c48bf06c15ff24735a9",
+  "/index.html": "b85ad122c32b3e80ff15bde26aca85231b92628f",
   "/offline.html": "c3e87fcb63d58f3d0b09fc336fd062458241089b",
   "/manifest.json": "d0336498d84d4bdc1189d7bf025640b9c9d682b3",
   "/cyber-fx.css": "a8db47d49d8c68767df9df25e50621ef001a1be8",
@@ -19,7 +19,7 @@ const ASSETS = {
 const NAVIGATION_PATHS = new Map([["/", "/index.html"], ["/index.html", "/index.html"], ["/articles/puzzle-love.html", "/articles/puzzle-love.html"]]);
 const OFFLINE_URL = "/offline.html";
 const OWN_CACHE = /^aboao-site-v(?:[0-9]+|[0-9]+-[a-f0-9]{16})$/;
-const CACHE_NAME = "aboao-site-v6-003cf76204471059";
+const CACHE_NAME = "aboao-site-v6-2be7f4e2a99fe4fa";
 const ORIGIN = self.location.origin;
 
 async function gitBlobHash(response) {

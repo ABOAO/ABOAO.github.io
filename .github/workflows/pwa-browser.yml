@@ -1,0 +1,32 @@
+name: PWA browser acceptance
+on:
+  pull_request:
+    paths:
+      - 'service-worker.js'
+      - 'index.html'
+      - 'articles/**'
+      - 'assets/**'
+      - 'tests/**'
+      - 'scripts/update-pwa-cache.cjs'
+      - '.github/workflows/pwa-browser.yml'
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify release and VM tests
+        run: |
+          node scripts/update-pwa-cache.cjs --check
+          node tests/pwa-cache.test.cjs
+      - name: Install isolated Chromium test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pwa-ci" --no-save --ignore-scripts playwright@1.62.1
+          "$RUNNER_TEMP/pwa-ci/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+      - name: Real isolated browser acceptance
+        run: NODE_PATH="$RUNNER_TEMP/pwa-ci/node_modules" node tests/pwa-browser.test.cjs
