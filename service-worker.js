@@ -19,7 +19,7 @@ const ASSETS = {
 const NAVIGATION_PATHS = new Map([["/", "/index.html"], ["/index.html", "/index.html"], ["/articles/puzzle-love.html", "/articles/puzzle-love.html"]]);
 const OFFLINE_URL = "/offline.html";
 const OWN_CACHE = /^aboao-site-v(?:[0-9]+|[0-9]+-[a-f0-9]{16})$/;
-const CACHE_NAME = "aboao-site-v6-b87242beb7e2b3d2";
+const CACHE_NAME = "aboao-site-v6-003cf76204471059";
 const ORIGIN = self.location.origin;
 
 async function gitBlobHash(response) {
@@ -31,19 +31,37 @@ async function gitBlobHash(response) {
   return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
 }
 
+async function fetchReleaseAsset(path) {
+  const url = new URL(path, ORIGIN);
+  const response = await fetch(url.href, {cache: "reload", redirect: "error"});
+  if (response.status !== 200 || response.type === "opaque" ||
+      response.url !== url.href || await gitBlobHash(response) !== ASSETS[path]) {
+    throw new Error("Incomplete or inconsistent site release: " + path);
+  }
+  return response;
+}
+
 async function install() {
   // Each release owns a new cache. A partially fetched or stale deployment is
   // never activated. Do not delete the old active cache or request skipWaiting.
+  const exists = (await caches.keys()).includes(CACHE_NAME);
   const cache = await caches.open(CACHE_NAME);
-  try {
+  if (exists) {
+    // A reused release name could already belong to an active worker (for
+    // example, if the updater was not run after a code-only change).
+    // Never overwrite or delete it during installation. Only reuse a verified
+    // complete snapshot; otherwise reject and require a distinct release name.
     for (const [path, expected] of Object.entries(ASSETS)) {
-      const url = new URL(path, ORIGIN);
-      const response = await fetch(url.href, {cache: "reload", redirect: "error"});
-      if (response.status !== 200 || response.type === "opaque" ||
-          new URL(response.url).origin !== ORIGIN || await gitBlobHash(response) !== expected) {
-        throw new Error("Incomplete or inconsistent site release: " + path);
+      const cached = await cache.match(new URL(path, ORIGIN).href);
+      if (!cached || await gitBlobHash(cached) !== expected) {
+        throw new Error("Existing release cache is incomplete or inconsistent: " + path);
       }
-      await cache.put(url.href, response);
+    }
+    return;
+  }
+  try {
+    for (const path of Object.keys(ASSETS)) {
+      await cache.put(new URL(path, ORIGIN).href, await fetchReleaseAsset(path));
     }
     for (const path of Object.keys(ASSETS)) {
       if (!(await cache.match(new URL(path, ORIGIN).href))) {
@@ -78,12 +96,23 @@ self.addEventListener("fetch", event => {
   if (!path) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const response = await cache.match(new URL(path, ORIGIN).href);
+    const canonicalUrl = new URL(path, ORIGIN).href;
+    const response = await cache.match(canonicalUrl);
     if (response) return response;
+    // An evicted entry may be recovered from the network only if its bytes
+    // exactly match the currently controlling release. Never cache a newer
+    // deployment, a redirect, or an error response under this release's key.
+    try {
+      const restored = await fetchReleaseAsset(path);
+      await cache.put(canonicalUrl, restored.clone());
+      return restored;
+    } catch {
+      // Offline, stale content, or storage failure: keep the old fallback.
+    }
     if (navigation) {
       return await cache.match(new URL(OFFLINE_URL, ORIGIN).href) || Response.error();
     }
-    // Do not mix a newer network asset into this release after eviction.
+    // A missing entry cannot be filled with different release bytes.
     return Response.error();
   })());
 });
