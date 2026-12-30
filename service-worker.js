@@ -1,4 +1,4 @@
-const CACHE_NAME = "aboao-site-v5";
+const CACHE_NAME = "aboao-site-v6";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE_URLS = [
   "/",
@@ -7,6 +7,7 @@ const PRECACHE_URLS = [
   "/manifest.json",
   "/cyber-fx.css",
   "/cyber-fx.js",
+  "/contact.js",
   "/assets/css/main.css",
   "/assets/js/pwa.js",
   "/articles/puzzle-love.html",

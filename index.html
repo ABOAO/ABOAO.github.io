@@ -970,25 +970,26 @@ body::after{
       </div>
     </div>
 
-    <form class="form" onsubmit="event.preventDefault();submitForm(this)">
+    <form class="form" id="contact-form" method="post" onsubmit="event.preventDefault();submitForm(this)">
       <div class="form-head">
-        <span>transmit.form <span style="color:var(--mute)">//</span> <b>encrypted</b></span>
+        <span>transmit.form <span style="color:var(--mute)">//</span> <b>未設定傳送服務</b></span>
         <span>ESC<span style="color:var(--mute)">:</span> <span class="kbd">cancel</span></span>
       </div>
       <div class="form-body">
         <div class="form-row">
-          <div class="field"><label>name</label><input type="text" placeholder="你的名字 / handle"></div>
-          <div class="field"><label>phone</label><input type="text" placeholder="+886 ________"></div>
+          <div class="field"><label for="contact-name">name</label><input id="contact-name" name="name" disabled type="text" placeholder="你的名字 / handle"></div>
+          <div class="field"><label for="contact-phone">phone</label><input id="contact-phone" name="phone" disabled type="text" placeholder="+886 ________"></div>
         </div>
         <div class="form-row">
-          <div class="field"><label>email</label><input type="email" placeholder="you@domain.tld"></div>
-          <div class="field"><label>subject</label><input type="text" placeholder="re: ____"></div>
+          <div class="field"><label for="contact-email">email</label><input id="contact-email" name="email" disabled type="email" placeholder="you@domain.tld"></div>
+          <div class="field"><label for="contact-subject">subject</label><input id="contact-subject" name="subject" disabled type="text" placeholder="re: ____"></div>
         </div>
-        <div class="field"><label>message</label><textarea placeholder="> 開始輸入你的訊號..."></textarea></div>
+        <div class="field"><label for="contact-message">message</label><textarea id="contact-message" name="message" disabled placeholder="> 開始輸入你的訊號..."></textarea></div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:4px">
-          <span style="color:var(--dim);font-size:11px">// PGP optional · SHA-256 checksum applied</span>
-          <button class="btn" type="submit">send_message</button>
+          <span style="color:var(--dim);font-size:11px">// 尚未連接傳送服務，表單內容不會送出</span>
+          <button class="btn" type="submit" disabled>send_message</button>
         </div>
+        <p id="contact-status" role="status" aria-live="polite">尚未設定傳送服務，內容不會送出。</p>
       </div>
     </form>
   </div>
@@ -1005,6 +1006,7 @@ body::after{
 
 </div>
 
+<script src="contact.js"></script>
 <script src="cyber-fx.js"></script>
 
 </body>

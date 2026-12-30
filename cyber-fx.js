@@ -475,25 +475,4 @@ mod(function(){
   });
 });
 
-/* ---------- contact form stub ---------- */
-window.submitForm=function(f){
-  var btn=f.querySelector('button[type=submit]');
-  var orig=btn.textContent;
-  btn.textContent='transmitting...';
-  btn.disabled=true;
-  beep(600,.08,'sine',.04);
-  setTimeout(function(){
-    btn.textContent='signal_received ✓';
-    btn.style.background='var(--green)';
-    btn.style.color='#04160a';
-    beep(1200,.12,'sine',.05);
-    toast('SIGNAL RECEIVED — 訊號已送出');
-    setTimeout(function(){
-      btn.textContent=orig; btn.disabled=false;
-      btn.style.background=''; btn.style.color='';
-      f.reset();
-    },2200);
-  },900);
-};
-
 })();
