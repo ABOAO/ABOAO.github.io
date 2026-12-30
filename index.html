@@ -946,23 +946,22 @@ body::after{
 <section class="sec" id="contact" data-screen-label="contact">
   <div class="sec-tag"><span class="bar"></span><b>06</b> · /contact</div>
   <h2 class="sec-title">&gt; <span data-decode>Open a channel</span></h2>
-  <p class="sec-sub">// 如果你想聊產品、專案、合作，或只是想交流一個有趣的想法，都可以直接留言給我。</p>
+  <p class="sec-sub">// 如果你想聊產品、專案、合作，或只是想交流一個有趣的想法，下方提供聯絡方式與表單目前的可用狀態。</p>
 
   <div class="contact">
     <div class="contact-left">
-      <p>把想法丟進訊號裡，我會在收到後回覆。<br><span style="color:var(--dim)">&gt; transmission will be acknowledged within 72h.</span></p>
+      <p><span id="contact-summary">聯絡表單目前尚未開放。請勿輸入個人資料。</span><br><span style="color:var(--dim)">是否收件須以有效回執為準，沒有已確認的回覆時限。</span></p>
 
       <ul class="contact-chan">
         <li><span class="k">github</span><a class="v" href="https://github.com/aboao">github.com/aboao</a></li>
-        <li><span class="k">uptime</span><span class="v" style="color:var(--amber)">mon – fri · 10:00–19:00 UTC+8</span></li>
-        <li><span class="k">signal</span><span class="v">● <span style="color:var(--green)">online</span></span></li>
+        <li><span class="k">form</span><span class="v" id="contact-channel" style="color:var(--amber)">● 未開放</span></li>
       </ul>
 
       <div class="contact-ascii">
 <pre>
-&gt; awaiting inbound packet...
-&gt; channel secured · e2ee
-&gt; listening on :443
+&gt; contact service status
+&gt; no delivery guarantee
+&gt; receipt required
   ▄▄▄   ▄▄▄   ▄▄▄
   ███   ███   ███
   ▀▀▀   ▀▀▀   ▀▀▀
@@ -972,8 +971,8 @@ body::after{
 
     <form class="form" id="contact-form" method="post" onsubmit="event.preventDefault();submitForm(this)">
       <div class="form-head">
-        <span>transmit.form <span style="color:var(--mute)">//</span> <b>未設定傳送服務</b></span>
-        <span>ESC<span style="color:var(--mute)">:</span> <span class="kbd">cancel</span></span>
+        <span>transmit.form <span style="color:var(--mute)">//</span> <b id="contact-form-state">未設定傳送服務</b></span>
+        <span>receipt required</span>
       </div>
       <div class="form-body">
         <div class="form-row">
@@ -986,7 +985,7 @@ body::after{
         </div>
         <div class="field"><label for="contact-message">message</label><textarea id="contact-message" name="message" disabled placeholder="> 開始輸入你的訊號..."></textarea></div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:4px">
-          <span style="color:var(--dim);font-size:11px">// 尚未連接傳送服務，表單內容不會送出</span>
+          <span style="color:var(--dim);font-size:11px">// 只有收到有效回執才會清除內容</span>
           <button class="btn" type="submit" disabled>send_message</button>
         </div>
         <p id="contact-status" role="status" aria-live="polite">尚未設定傳送服務，內容不會送出。</p>
@@ -1006,7 +1005,7 @@ body::after{
 
 </div>
 
-<script src="contact.js"></script>
+<script src="contact.js?v=7"></script>
 <script src="cyber-fx.js"></script>
 
 </body>
